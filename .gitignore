@@ -1,0 +1,17 @@
+# Секреты и локальные данные
+.env
+.env.local
+*.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Логи
+*.log

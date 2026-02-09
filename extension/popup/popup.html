@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>HH Автоотклик</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>HH.ru Автоотклик</h1>
+
+    <section class="license" id="licenseSection">
+      <div class="status" id="licenseStatus">Проверка доступа...</div>
+      <div class="trial" id="trialInfo"></div>
+      <div class="paid" id="paidInfo"></div>
+      <p class="user-code">Ваш код для Telegram-бота: <strong id="userCode">—</strong></p>
+      <p class="hint">Сохраните код. В боте можно оплатить подписку и задать вопрос.</p>
+    </section>
+
+    <section class="settings">
+      <label>
+        <input type="checkbox" id="enabled" checked>
+        Включить автоотклики на этой странице
+      </label>
+      <label>
+        Текст сопроводительного письма (можно использовать {{vacancy_name}}, {{employer_name}}):
+        <textarea id="messageTemplate" rows="4" placeholder="Добрый день! Меня заинтересовала вакансия {{vacancy_name}}..."></textarea>
+      </label>
+      <label>
+        Задержка между откликами (сек): <input type="number" id="delaySec" min="2" max="60" value="3">
+      </label>
+      <button id="saveSettings">Сохранить</button>
+    </section>
+
+    <section class="support">
+      <p>Поддержка и оплата — в Telegram-боте:</p>
+      <a href="#" id="telegramLink" target="_blank">Открыть бота</a>
+    </section>
+  </div>
+  <script src="../config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

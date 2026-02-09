@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Create Icons</title></head>
+<body>
+  <p>Нажмите кнопку — будут созданы и скачаны иконки. Сохраните их в папку extension/icons/</p>
+  <button id="btn">Создать icon16.png</button>
+  <button id="btn48">Создать icon48.png</button>
+  <button id="btn128">Создать icon128.png</button>
+  <script>
+    function draw(size) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#4285f4';
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#fff';
+      ctx.font = `${size*0.6}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('H', size/2, size/2);
+      return c.toDataURL('image/png');
+    }
+    function download(name, dataUrl) {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = name;
+      a.click();
+    }
+    document.getElementById('btn').onclick = () => download('icon16.png', draw(16));
+    document.getElementById('btn48').onclick = () => download('icon48.png', draw(48));
+    document.getElementById('btn128').onclick = () => download('icon128.png', draw(128));
+  </script>
+</body></html>
